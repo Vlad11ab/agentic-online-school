@@ -288,7 +288,7 @@ Gata când (`C` cu `"capacity":1`, `TID` = fișa lui `prof@school.test`, `TID2` 
 | | |
 |---|---|
 | Construiești | `online-school-client/`, clientul tău (același stack ca în modelul tău), același ca în `online-library`: schelet, login prin Keycloak, catalogul, scrise de mână |
-| Tipar din model | U1–U3 (React) și „Clienții Angular și Vue”: folderul `src/features/<feature>/` cu `types.ts`, `api.ts` și pagini (în Angular și Vue, echivalentul stack-ului), `src/lib/api.ts`, `public/config.json`. Pentru login: `keycloak-js` (`online-shop-client-react/package.json`), `public/silent-check-sso.html`, `src/lib/config.ts`, `e2e/mock-api.ts` și `e2e/auth.spec.ts` (Keycloak interceptat) |
+| Tipar din model | U1–U3 din `online-shop-client-react/`: folderul `src/features/<feature>/` cu `types.ts`, `api.ts` și pagini, `src/lib/api.ts`, `public/config.json`. Pentru login: `keycloak-js` (`online-shop-client-react/package.json`), `public/silent-check-sso.html`, `src/lib/config.ts`, `e2e/mock-api.ts` și `e2e/auth.spec.ts` (Keycloak interceptat) |
 | NEW | login OIDC cu PKCE în SPA |
 | Migrări | — |
 | Rute folosite | `GET /api/courses`, `GET /api/teachers`, `GET /api/users/me` |

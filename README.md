@@ -1,6 +1,6 @@
 # online-school
 
-Schelet: baza, API-ul gol și documentația în `online-school-docs/`. Comenzi în Git Bash, cu `mvn` (nu `mvnw`).
+Schelet: baza, API-ul gol și documentația în `online-school-docs/`. Comenzi în terminal (zsh, pe Mac), cu `mvn` (nu `mvnw`).
 
 1. `cd online-school-ops`, apoi `cp .env.example .env` și completezi în `.env` valorile `<…>` (parola bazei, parola root).
 2. `docker compose up -d --wait` (MySQL pe portul 3307).

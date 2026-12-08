@@ -49,7 +49,7 @@ Cerut înainte de U-a: lecția de client în stack-ul clientului tău (component
 | F3a | Keycloak în compose (8190), realm fără înregistrare, roluri `STUDENT` / `TEACHER` / `ADMIN`, permisiuni deduse din rol în cod, `GET /api/users/me`, 401 / 403 ca `ProblemDetail`; testele de scriere din F1–F2 trec pe token | „Trecerea pe Keycloak” (resource server, `SecurityIT`) | — (Keycloak îl știi din lecția `spring-security-keycloak`, cerută înainte de curs) |
 | F3b | „doar cursurile mele”: `V3`, profesorul legat pe `sub` la prima cerere pe o rută care are nevoie de fișă (`/users/me` nu leagă), regula de proprietar pe `PUT`, `GET /api/teaching/courses` | F4 din model („ale mele”, 404 pe resursa altuia) + `users/model/CurrentUser` | resursă legată de contul din token (proprietar) |
 | F4 | înscrieri: locuri, tranzacție, 409, `/api/teaching/*`, `/api/admin/*`, migrările `V4` și `V5`; handlerul generic 500 | F4 | — (+ handlerul 500) |
-| U-a | clientul: schelet, login, catalog (de mână) | U1–U3, „Clienții Angular și Vue” | login OIDC cu PKCE în SPA |
+| U-a | clientul: schelet, login, catalog (de mână) | U1–U3 (`online-shop-client-react/`) | login OIDC cu PKCE în SPA |
 | U-b | clientul: formularul de curs, „Cursurile mele”, înscrierile, „Cursanții mei” | idem + U4 | — |
 | O | stiva în compose: `api` și `client` cu `build:`, nginx ca intrare unică pe 8190; compose-ul vechi devine `docker-compose.local.yaml` | „Ops” + rândul nginx din „Trecerea pe Keycloak” | nginx |
 | F5 | `online-school-ai`: server MCP, token cu scope `mcp`, un rol de client pe unealtă (inclusiv una a profesorului), `/mcp` în nginx | F5 + „MCP cu permisiuni” (în „Trecerea pe Keycloak”) | server MCP |
