@@ -7,6 +7,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.lang.reflect.Method;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -45,6 +46,25 @@ class CourseCommandServiceTest {
     }
 
     @Test
+    void createPassesRequestFieldsToSavedEntity() {
+        // Arrange
+        CourseRequest request = CourseFixtures.firstRequest();
+        when(courseRepository.existsByTitle(CourseFixtures.FIRST)).thenReturn(false);
+        when(courseRepository.save(any(Course.class))).thenReturn(CourseFixtures.first(1L));
+
+        // Act
+        courseCommandService.create(request);
+
+        // Assert
+        ArgumentCaptor<Course> saved = ArgumentCaptor.forClass(Course.class);
+        verify(courseRepository).save(saved.capture());
+        assertThat(saved.getValue().getTitle()).isEqualTo(request.title());
+        assertThat(saved.getValue().getDescription()).isEqualTo(request.description());
+        assertThat(saved.getValue().getPrice()).isEqualByComparingTo(request.price());
+        assertThat(saved.getValue().getCapacity()).isEqualTo(request.capacity());
+    }
+
+    @Test
     void createThrowsWhenTitleIsTaken() {
         // Arrange
         when(courseRepository.existsByTitle(CourseFixtures.FIRST)).thenReturn(true);
@@ -65,9 +85,15 @@ class CourseCommandServiceTest {
         when(courseRepository.save(any(Course.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         // Act
-        courseCommandService.update(1L, request);
+        CourseResponse response = courseCommandService.update(1L, request);
 
         // Assert
+        assertThat(response.id()).isEqualTo(1L);
+        assertThat(response.title()).isEqualTo(request.title());
+        assertThat(response.description()).isEqualTo(request.description());
+        assertThat(response.price()).isEqualByComparingTo(request.price());
+        assertThat(response.capacity()).isEqualTo(request.capacity());
+        assertThat(response.availableSeats()).isEqualTo(request.capacity());
         ArgumentCaptor<Course> saved = ArgumentCaptor.forClass(Course.class);
         verify(courseRepository).save(saved.capture());
         assertThat(saved.getValue().getTitle()).isEqualTo(request.title());
@@ -120,5 +146,18 @@ class CourseCommandServiceTest {
         // Act + Assert
         assertThatThrownBy(() -> courseCommandService.delete(99L))
                 .isInstanceOf(CourseNotFoundException.class);
+        verify(courseRepository, never()).delete(any(Course.class));
+    }
+
+    @Test
+    void deleteReturnsVoid() throws NoSuchMethodException {
+        // Arrange
+        Method delete = CourseCommandService.class.getMethod("delete", Long.class);
+
+        // Act
+        Class<?> returnType = delete.getReturnType();
+
+        // Assert
+        assertThat(returnType).isEqualTo(void.class);
     }
 }
