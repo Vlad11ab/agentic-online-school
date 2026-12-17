@@ -4,7 +4,7 @@ services:
     environment:
       MYSQL_DATABASE: online_school
       MYSQL_USER: ${DB_USERNAME:-school}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-school-local}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-school}
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-local}
     ports:
       - "127.0.0.1:3307:3306"

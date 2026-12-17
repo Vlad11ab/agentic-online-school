@@ -4,7 +4,7 @@ services:
     environment:
       MYSQL_DATABASE: online_school
       MYSQL_USER: ${DB_USERNAME:-school}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-school-local}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-school}
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-local}
     ports:
       - "127.0.0.1:3307:3306"
@@ -23,7 +23,7 @@ services:
     environment:
       DB_URL: jdbc:mysql://mysql:3306/online_school
       DB_USERNAME: ${DB_USERNAME:-school}
-      DB_PASSWORD: ${DB_PASSWORD:-school-local}
+      DB_PASSWORD: ${DB_PASSWORD:-school}
     ports:
       - "127.0.0.1:8090:8090"
     depends_on:
