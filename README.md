@@ -1,11 +1,12 @@
 # online-school
 
-Schelet: baza, API-ul gol și documentația în `online-school-docs/`. Comenzi în terminal (zsh, pe Mac), cu `mvn` (nu `mvnw`).
+Schelet: API-ul Spring Boot și documentația în `online-school-docs/`. Comenzi în terminal (zsh, pe Mac), cu `mvn` (nu `mvnw`).
 
-1. `cd online-school-ops`, apoi `cp .env.example .env` și completezi în `.env` valorile `<…>` (parola bazei, parola root).
-2. `docker compose up -d --wait` (MySQL pe portul 3307).
-3. `cd ../online-school-api`, apoi `mvn verify` (cu Docker pornit; testele pornesc singure o bază goală).
-4. `export DB_PASSWORD=<parola-bazei>` (aceeași ca în `.env`), apoi `mvn spring-boot:run`; fără `DB_PASSWORD` exportat aplicația nu pornește.
-5. În alt terminal: `curl localhost:8090/actuator/health` → `{"status":"UP"}`.
+1. Docker pornit. MySQL local îl pornești din `online-school-api/`, cu `docker-compose.yaml`-ul pe care îl scrii la pasul `compose-local` din `PASI.md` (MySQL pe `127.0.0.1:3307`): `docker compose up -d --wait`.
+2. `cd online-school-api`, apoi `export DB_PASSWORD=school` (aceeași valoare ca în compose) și `mvn spring-boot:run`; fără `DB_PASSWORD` exportat aplicația nu pornește.
+3. În alt terminal: `curl localhost:8090/actuator/health` → `{"status":"UP"}`.
+4. Testele: `mvn test` în `online-school-api` (unit + MockMvc standalone; nu cer Docker).
+
+`online-school-ops/` e compose-ul de server (de la pasul O), nu baza ta locală. Planul și ordinea pașilor: `online-school-docs/PLAN.md`.
 
 În log, pe schelet, Flyway scrie că nu are ce aplica (0 migrations): migrările apar abia în F1.
